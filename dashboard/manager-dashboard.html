@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Manager Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <h1>Manager Dashboard</h1>
+  <p>Welcome, <span id="user-name"></span>!</p>
+  <button onclick="logout()">Logout</button>
+
+  <script src="../js/auth.js"></script>
+  <script>
+    requireRole("manager");
+    document.getElementById("user-name").textContent = getSession().username;
+  </script>
+</body>
+</html>

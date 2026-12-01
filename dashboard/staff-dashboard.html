@@ -2,17 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Staff Dashboard</title>
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-  <p>Role: staff</p>
-  <h1>Welcome to the Staff Dashboard</h1>
-  <button id="logout" type="button">Logout</button>
+  <h1>Staff Dashboard</h1>
+  <p>Welcome, <span id="user-name"></span>!</p>
+  <button onclick="logout()">Logout</button>
+
   <script src="../js/auth.js"></script>
   <script>
     requireRole("staff");
-    document.getElementById("logout").addEventListener("click", logout);
+    document.getElementById("user-name").textContent = getSession().username;
   </script>
 </body>
 </html>

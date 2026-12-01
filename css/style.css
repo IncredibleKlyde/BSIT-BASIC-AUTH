@@ -1,0 +1,60 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap");
+
+html {
+  background: linear-gradient(to bottom right, midnightblue, steelblue);
+  min-height: 100%;
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  max-width: 360px;
+  margin: 80px auto;
+  padding: 30px;
+  background: white;
+  color: darkslategray;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px black;
+}
+
+h1 {
+  color: midnightblue;
+  margin-bottom: 20px;
+}
+
+label {
+  font-weight: 600;
+}
+
+input {
+  font-family: inherit;
+  padding: 10px;
+  margin: 5px 0;
+  width: 220px;
+  border: 1px solid lightgray;
+  border-radius: 6px;
+}
+
+input:focus {
+  outline: none;
+  border-color: royalblue;
+}
+
+button {
+  font-family: inherit;
+  padding: 10px 24px;
+  margin-top: 15px;
+  background: royalblue;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: midnightblue;
+}
+
+#message {
+  color: crimson;
+}

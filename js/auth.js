@@ -1,33 +1,32 @@
+const users = [
+  { username: "admin", password: "admin123", role: "admin" },
+  { username: "staff", password: "staff123", role: "staff" },
+  { username: "manager", password: "manager123", role: "manager" }
+];
+
+const dashboards = {
+  admin: "admin-dashboard.html",
+  staff: "staff-dashboard.html",
+  manager: "manager-dashboard.html"
+};
+
 function login(username, password) {
-  let role;
-
-  if (username === "admin" && password === "admin123") {
-    role = "admin";
-  } else {
-    return null;
+  for (let i = 0; i < users.length; i++) {
+    if (users[i].username === username && users[i].password === password) {
+      const session = { username: users[i].username, role: users[i].role };
+      sessionStorage.setItem("session", JSON.stringify(session));
+      return session;
+    }
   }
-
-  const session = { username: username, role: role };
-  sessionStorage.setItem("session", JSON.stringify(session));
-  return session;
+  return null;
 }
 
 function getSession() {
-  const savedSession = sessionStorage.getItem("session");
-  if (!savedSession) {
+  const saved = sessionStorage.getItem("session");
+  if (!saved) {
     return null;
   }
-
-  try {
-    const session = JSON.parse(savedSession);
-    if (session && session.role === "admin") {
-      return session;
-    }
-  } catch {
-    // If the saved text isn't valid JSON, treat it as signed out.
-  }
-
-  return null;
+  return JSON.parse(saved);
 }
 
 function requireRole(role) {
@@ -35,11 +34,7 @@ function requireRole(role) {
   if (!session) {
     window.location.href = "../index.html";
   } else if (session.role !== role) {
-    if (session.role === "admin") {
-      window.location.href = "admin-dashboard.html";
-    } else {
-      return null;
-    }
+    window.location.href = dashboards[session.role];
   }
 }
 
